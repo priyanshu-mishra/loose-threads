@@ -25,3 +25,14 @@ assert.equal(progress(SPAN, 1.0000001).toFixed(3), '24.000');
 assert.equal(Math.round(gap(2, Math.sqrt(10))), 18);
 assert.equal(Math.round(gap(3, 2)), 11);
 console.log('rsi: ok');
+
+import { afterAll, beats, cents, FIFTH, oneOf } from './more.ts';
+
+assert.equal((12 * FIFTH - 8400).toFixed(2), '23.46');
+assert.equal(cents(5 / 4).toFixed(2), '386.31');
+assert.equal(Math.round(beats(400)), 10); // “about ten beats a second”
+assert.ok(beats(386) < 1);
+assert.equal(Math.round(afterAll(0.95, 4) * 100), 81);
+assert.equal(Math.round(afterAll(0.85, 4) * 100), 52);
+assert.equal(Math.round(oneOf(0.005, 200) * 100), 63);
+console.log('more: ok');

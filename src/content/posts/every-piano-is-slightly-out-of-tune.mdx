@@ -1,0 +1,72 @@
+---
+title: Every piano is slightly out of tune
+date: 2026-12-24T12:03:00Z
+summary: Twelve perfect fifths should bring you back to the note you started on. They miss, by about a quarter of a semitone, and every keyboard has to hide the error somewhere.
+topics: [music]
+draft: false
+sources:
+  - { id: comma, author: Wikipedia, year: 2026, title: Pythagorean comma, url: 'https://en.wikipedia.org/wiki/Pythagorean_comma' }
+  - { id: equal, author: Wikipedia, year: 2026, title: Equal temperament, url: 'https://en.wikipedia.org/wiki/Equal_temperament' }
+  - { id: lehman, author: Bradley Lehman, year: 2005, title: 'Bach’s extraordinary temperament: our Rosetta Stone', url: 'https://eclass.uoa.gr/modules/document/file.php/MUSIC519/Bachs_extraordinary_temperament_our_Rose.pdf' }
+  - { id: clavier, author: Blake and Albrecht, year: 2023, title: 'Tempering the clavier: a corpus-based examination', url: 'https://iro.uiowa.edu/esploro/outputs/journalArticle/Tempering-the-clavier-a-corpus-based-examination/9984689160602771' }
+  - { id: stretch, author: Jussi Jaatinen and Jukka Pätynen, year: 2022, title: Effect of inharmonicity on pitch perception and subjective tuning of piano tones, url: 'https://acris.aalto.fi/ws/portalfiles/portal/98111997/Effect_of_inharmonicity_on_pitch_perception_and_subjective_tuning_of_piano_tones.pdf' }
+  - { id: parncutt, author: Richard Parncutt and Graham Hair, year: 2018, title: A psychocultural theory of musical interval, url: 'https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/parncutt_richard/Pdfs/ParncuttHair2018Pythagoras.pdf' }
+  - { id: marjieh, author: Raja Marjieh and others, year: 2024, title: Timbral effects on consonance disentangle psychoacoustic mechanisms and suggest perceptual origins for musical scales, url: 'https://doi.org/10.1038/s41467-024-45812-z' }
+  - { id: tsimane, author: Josh McDermott and others, year: 2016, title: Indifference to dissonance in native Amazonians reveals cultural variation in music perception, url: 'https://doi.org/10.1038/nature18635' }
+  - { id: quintet, author: "D'Amario and others", year: 2020, title: A longitudinal study of intonation in an a cappella singing quintet, url: 'https://eprints.whiterose.ac.uk/157113/1/damario%20daffern%20howard%20pennill.pdf' }
+  - { id: indian, author: Joan Serrà and others, year: 2011, title: Assessing the tuning of sung Indian classical music, url: 'https://archives.ismir.net/ismir2011/paper/000008.pdf' }
+---
+
+Take a string and halve it, and it sounds an octave higher. Take two thirds of it and you get a fifth, the jump at the start of “Twinkle, Twinkle, Little Star”. Those two intervals are about as close to a law of nature as music gets, and they do not fit together.
+
+Try it. Start on the lowest C of a piano and go up a fifth, then another. After twelve of them you have touched all twelve notes and arrived at C again, seven octaves up. That is what the keyboard promises. The arithmetic says otherwise.
+
+A pure fifth multiplies the frequency by 3/2, and an octave multiplies it by 2. Twelve fifths make 129.7. Seven octaves make 128. No number of threes will ever equal a number of twos, so the circle never closes.^[Three to any power is odd and two to any power is even, so they can never be the same number.] In cents, where a semitone is 100, it misses by 23.46.[@comma]
+
+<FifthsSpiral />
+
+That gap is called the Pythagorean comma. It is small, about a quarter of a semitone. It is also not a mistake that anyone could have avoided. If you want a keyboard with twelve notes to the octave, the comma has to go somewhere.
+
+## Where to hide a comma
+
+You could leave eleven fifths pure and let the twelfth take all of it. That one sounds sour enough that players avoided it. For centuries tuners had recipes for spreading the damage: keep the common keys sweet, and let the rare ones suffer.
+
+The answer that won is to share it out equally. Every fifth gives up a twelfth of the comma, just under two cents, and every semitone becomes the same size. Zhu Zaiyu, a prince of the Ming court, worked this out exactly in 1584. Simon Stevin in the Low Countries got there independently a little later.[@equal]
+
+The price is not paid by the fifths. Two cents is hard to hear at all: the best listeners can just about tell two notes apart at 2 or 3 cents.[@parncutt] The bill goes to the thirds. A pure major third, the one in the middle of a happy chord, is 386.31 cents. On a piano it is 400.^[The minor third misses the other way: 315.64 pure, 300 on the piano. And three pure major thirds fall 41 cents short of an octave, which is worse than twelve fifths.] That is almost 14 cents too wide, on every major chord in every key.
+
+You can hear it. When two notes nearly agree, their overtones drift in and out of step, and the sound throbs. Move the slider and find the place where the throbbing stops.
+
+<Beats />
+
+For a plain C major third in the middle of the keyboard, it works out at about ten beats a second. It is there in every recording of a piano that you have ever liked.
+
+## Bach did not settle it
+
+*The Well-Tempered Clavier* has a prelude and a fugue in every key, and it is often called an advertisement for equal tuning. “Well-tempered” did not have to mean that. It could mean a tuning in which every key is usable and each one tastes slightly different.
+
+Nobody knows which one Bach used. In 2005 Bradley Lehman argued that a row of loops drawn at the top of the title page is the recipe.[@lehman] It is a lovely idea and it is disputed. Others have tried to work backwards from the music: if some intervals sounded rougher, a composer might use them less. A test of all 48 fugues against five candidate tunings found no clear sign of it.[@clavier] I like that the question is open. The evidence may have been on the front cover for three hundred years, or it may be a doodle.
+
+## Then the strings make it worse
+
+So far I have pretended that a string produces neat overtones at two, three and four times its frequency. Real piano strings are stiff steel, and the stiffness pushes the overtones sharp. If you tune the octaves to be mathematically right, they sound flat against those overtones.
+
+So tuners stretch them. Measurements of 16 upright pianos, published in 1938, show the average bass about 40 cents low at the bottom and the treble about 30 cents high at the top.[@stretch] That is far more than the comma. The part of a piano that sounds most in tune is, by the ruler, the most wrong.
+
+## Do we even want it pure?
+
+The tidy version of this story is that pure ratios are what the ear wants, and that the piano is a compromise. The evidence is messier.
+
+In a study with 4,272 participants and 235,440 judgements, people moved intervals around and rated what they heard. For rich tones with strong overtones, they preferred intervals that were slightly *off* the pure ratio to the exact ones. When the researchers took the overtones away, that preference went too.[@marjieh] What sounds right depends on what is ringing.
+
+It also depends on who is listening. The Tsimane’, who live in the Bolivian Amazon, rated dissonant chords as just as pleasant as consonant ones, although they could tell them apart.[@tsimane] That study was about consonance in general and not about 14 cents. Still, it makes it hard to say that ears are born wanting 5:4.
+
+And singers, who have no keys to hold them in place, do not simply sing pure. In one a cappella quintet the major thirds averaged about 392 cents: between the pure one and the piano’s.[@quintet] An analysis of recordings of Indian classical singers found that the Carnatic ones sat closer to pure ratios and the Hindustani ones mixed in much more of the equal steps.[@indian] There are traditions of theory behind both, and then there is what people do.
+
+## Why I like this
+
+Most of what I write about here is error: how to measure it, and who gets told. Tuning is the friendliest example I know. The error cannot be removed. It can only be moved, and for a few centuries the whole argument was about who should carry it.
+
+Equal temperament is a policy. It says that no key is special, so every key is a little wrong and none is unbearable. The older tunings made the other choice, with a few places that were beautiful and a few where you did not go. Neither is more correct. They are two answers to a question that has no clean one.
+
+What strikes me is that the error was never hidden. Anyone who tunes a piano knows exactly where it is and how big. If you play one, put two fingers on C and E, hold them, and listen for the throb.

@@ -27,7 +27,7 @@ collections:
         widget: select
         multiple: true
         min: 1
-        hint: The first one gives the cloth its colour.
+        hint: The first one is the main one.
         options:
           - { label: AI safety, value: safety }
           - { label: AI models and agents, value: ai }

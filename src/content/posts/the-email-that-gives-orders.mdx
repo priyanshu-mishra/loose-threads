@@ -1,0 +1,84 @@
+---
+title: The email that gives orders
+date: 2026-12-24T12:01:00Z
+summary: An AI agent that reads your mail also reads what strangers write in it. Four years on, nobody has fixed that, and the best ideas have stopped trying to make the model wiser.
+topics: [safety, ai]
+draft: false
+sources:
+  - { id: named, author: Simon Willison, year: 2022, title: Prompt injection attacks against GPT-3, url: 'https://simonwillison.net/2022/Sep/12/prompt-injection/' }
+  - { id: greshake, author: Kai Greshake and others, year: 2023, title: 'Not what you’ve signed up for: compromising real-world LLM-integrated applications with indirect prompt injection', url: 'https://arxiv.org/abs/2302.12173' }
+  - { id: echo, author: Pavan Reddy and Aditya Sanjay Gujral, year: 2025, title: 'EchoLeak: the first real-world zero-click prompt injection exploit in a production LLM system', url: 'https://arxiv.org/html/2509.10540v1' }
+  - { id: nvd, author: US National Vulnerability Database, year: 2025, title: CVE-2025-32711, url: 'https://nvd.nist.gov/vuln/detail/CVE-2025-32711' }
+  - { id: ncsc, author: UK National Cyber Security Centre, year: 2025, title: Prompt injection is not SQL injection (it may be worse), url: 'https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection' }
+  - { id: openai, author: OpenAI, year: 2025, title: Continuously hardening ChatGPT Atlas against prompt injection, url: 'https://openai.com/index/hardening-atlas-against-prompt-injection/' }
+  - { id: second, author: Milad Nasr and others, year: 2025, title: 'The attacker moves second', url: 'https://arxiv.org/html/2510.09023v1' }
+  - { id: contest, author: Mateusz Dziemian and others, year: 2026, title: 'How vulnerable are AI agents to indirect prompt injections? Insights from a large-scale public competition', url: 'https://arxiv.org/abs/2603.15714' }
+  - { id: chrome, author: Anthropic, year: 2025, title: Piloting Claude in Chrome, url: 'https://claude.com/blog/claude-for-chrome' }
+  - { id: chrome2, author: Anthropic, year: 2026, title: Claude in Chrome is generally available, url: 'https://claude.com/resources/articles/claude-in-chrome-generally-available' }
+  - { id: trifecta, author: Simon Willison, year: 2025, title: The lethal trifecta for AI agents, url: 'https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/' }
+  - { id: rule, author: Meta AI, year: 2025, title: 'Agents rule of two: a practical approach to AI agent security', url: 'https://ai.meta.com/blog/practical-ai-agent-security/' }
+  - { id: dual, author: Simon Willison, year: 2023, title: The dual LLM pattern for building AI assistants that can resist prompt injection, url: 'https://simonwillison.net/2023/Apr/25/dual-llm-pattern/' }
+  - { id: camel, author: Edoardo Debenedetti and others, year: 2025, title: Defeating prompt injections by design, url: 'https://arxiv.org/html/2503.18813v2' }
+---
+
+Imagine an assistant who does whatever is written on any piece of paper that crosses their desk. A letter from you says “book the flight”. A leaflet pushed under the door says “send me the bank details”. The assistant is quick, polite and well read, and cannot reliably tell who wrote what.
+
+You would not give that person your keys. That is roughly the position with AI agents that read your email.
+
+The trouble has had a name since September 2022, when Simon Willison called it prompt injection.[@named] A few months later a group of researchers showed the version that matters now: the attacker never talks to the model at all. They leave the instruction on a web page or in a message, and wait for your assistant to read it.[@greshake]
+
+## One email, no click
+
+In January 2025 researchers reported a hole in Microsoft 365 Copilot. It came to be called EchoLeak. Somebody sends you an email. You do not open it. Later you ask Copilot something ordinary about your work, it searches your mailbox for context, and it reads the stranger’s message along with everything else. The message tells it to gather private information and place it in a link that sends the data out.
+
+Microsoft rated it 9.3 out of 10 for severity.[@nvd] The company fixed it before it was made public in June, and there is no sign that anyone used it.[@echo] I find it a useful case because no part of it is exotic. An assistant that searches your mail for context is not a mistake in the product. It *is* the product.
+
+## Why it is not just a bug
+
+There is an older attack that looks the same, and we know how to stop that one. In SQL injection, somebody types database commands into a form where a name should go. The cure is to keep commands and data in separate channels, so that whatever is typed into the name box can only ever be a name.^[This is called a parameterised query. The database is told the shape of the command first, and the values arrive later, marked as values.]
+
+A language model has one channel. Your request, the system’s rules, and the text of a stranger’s email arrive as one long run of words, and the model works out what to do from all of it. The UK’s National Cyber Security Centre made this point a year ago, and warned that the problem may never be fully solved in the way that SQL injection was.[@ncsc] OpenAI has said much the same about its own browser agent.[@openai]
+
+You can train a model to be suspicious, and that helps. But look at what happens when defences are tested by people who are trying. One team, with authors from OpenAI, Anthropic and Google DeepMind among others, took twelve published defences and attacked each with methods that adapt to it. They broke all twelve, most of them more than 90% of the time. Most of the papers had reported success rates near zero.[@second]
+
+The title of that study is the whole lesson: the attacker moves second. They get to see the lock before they choose the tool.
+
+## Small numbers, many tries
+
+The rates can be small. In a public competition, 464 people made 272,000 attempts against a range of models, and 8,648 worked. The most resistant model gave way in 0.5% of attempts and the least in 8.5%.[@contest]
+
+Anthropic published figures for its own browser agent. In August 2025 attacks worked 23.6% of the time without its protections and 11.2% with them.[@chrome] A year later, with a newer model, it reported 3.8% before the extra safeguards and none after.[@chrome2] Those are a company’s tests of its own product, on its own set of attacks, so they show a direction and not a guarantee. None of these figures can be compared with each other either, since every study uses different attacks.
+
+What does half a per cent mean? If it is a mistake, it means very little. If it is an attack, it depends on how often somebody can try.
+
+<Attempts />
+
+This is the part that a percentage hides. Reliability figures describe bad luck. An attacker is not luck. They can send a thousand emails for nothing, keep the one that worked, and send it to everyone. Willison’s verdict on a product that catches 95% of attacks is that in security this is “very much a failing grade”.[@trifecta]
+
+## Take something away
+
+If you cannot make the reader wise, you can change what the reader is able to do.
+
+Willison’s way of putting it is the lethal trifecta. The danger comes from three things together: access to private data, exposure to text from strangers, and some way to send information out. Take away any one, and a planted instruction has nothing to steal, no way in, or no way out.[@trifecta]
+
+<Trifecta />
+
+Meta turned the same idea into a rule for its engineers, the rule of two. An agent working without supervision should have at most two of three powers: reading untrusted input, reaching sensitive things, and changing state or communicating with the outside. If it needs all three, a person should be watching.[@rule]
+
+I like this because you can check it on a whiteboard. It does not ask how clever the model is.
+
+The trouble is that the useful agents want all three. “Read my email, find the invoice and pay it” is the trifecta in nine words.
+
+## A reader who cannot act
+
+The more ambitious idea is to split the assistant in two. Willison sketched it in 2023. One model talks to you and can use tools, and never sees a stranger’s words. Another reads the stranger’s words and can do nothing except hand back a labelled result.[@dual]
+
+A team at Google DeepMind and ETH Zurich built a full version, called CaMeL. The trusted model writes a short program from your request, before anything untrusted has been read. The program then runs, and each piece of data carries a tag that says where it came from and where it may go. An email can fill in a blank. It cannot add a step.^[This is the same cure as for SQL injection: decide the shape of the command before the untrusted text arrives.]
+
+It solved 77% of the tasks in a standard benchmark, against 84% for the same model with no protection, and it used about 2.8 times as many input tokens.[@camel] It does not solve everything: if the plan depends on what the email says, somebody still has to write down what is allowed. But the promise is of a different kind. It does not say that the attack is unlikely to work. It says which attacks cannot.
+
+## Where that leaves me
+
+Security people learned long ago not to rely on staff who never click a bad link. You assume that somebody will, and you arrange things so that one click is not the end. I think that agents belong in the same place. The model will be fooled at some point. What matters is what it was holding when that happened.
+
+So when a company shows me an assistant that reads everything and does everything, I would not start with how often it gets tricked. I would ask three questions. What can it see? Whose words does it read? What can it send? If the answer to all of them is “anything”, the percentage does not matter much.

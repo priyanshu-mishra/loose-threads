@@ -24,16 +24,18 @@ Pushing to `main` publishes. If `npm test` fails, nothing is published.
 | File | What it does |
 | --- | --- |
 | `src/content/posts/*.mdx` | The posts. The schema is in `src/content.config.ts` |
-| `src/lib/cloth.ts` | Turns a text into stitches, and stitches into rectangles. Everything that draws cloth uses it |
+| `src/lib/art.ts` | The picture and colours of every post, and the still yarn used in lists and share pictures |
+| `public/prints/` | Photographs of the live yarn for lists and share pictures. Made by `scripts/blog-prints.mjs` in the portfolio (see README). Run it again after changing a drawing |
 | `src/lib/threads.mjs` | The Markdown additions: `[@id]` and `^[note]` |
-| `src/lib/topics.ts` | Topics and their dyes. A new topic also goes in `public/write/config.yml` |
-| `src/scripts/loom.ts` | The hanging cloth: Verlet points and a small WebGL2 renderer |
-| `src/scripts/reading.ts` | The cloth that grows beside a post |
+| `src/lib/topics.ts` | Topics. A new topic also goes in `public/write/config.yml` |
+| `src/scripts/thread.ts` | The live thread: points on springs, and a small WebGL2 renderer for the yarn |
+| `src/scripts/seam.ts` | The needle and thread beside a post |
 | `src/figures`, `src/components/figures.ts` | Figures, and the names posts use for them |
 | `public/write/` | The editor. Its code is copied from npm at build time; the page’s policy blocks outside scripts |
 
 ## Rules for writing
 
+- The site does not discuss how the posts and code were made. Add no line about it, in either direction.
 - Every number needs a source in the post’s `sources`, opened and read, not taken from a search result. Give a study’s limits next to its result.
 - Never invent anecdotes, dates, quotes, motives or opinions for Priyanshu. If a post needs one, ask.
 - At most one quotation per source, under 15 words. Otherwise paraphrase.
@@ -43,8 +45,8 @@ Pushing to `main` publishes. If `npm test` fails, nothing is published.
 
 ## Rules for code
 
-- Nothing in the cloth may be random: the same text must give the same cloth.
-- Reduced motion gives a still cloth. The cloth is decoration for screen readers; the list below it holds the real links.
+- Nothing in a picture may be random. A picture is one path with one `M`.
+- Reduced motion gives a still thread. Without WebGL 2 the page shows the still drawing that is in the HTML.
 - Works at 390 px wide, in light and dark, by keyboard and touch.
 - In GLSL never `normalize` a vector that may be zero.
 - Ask the owner before adding a dependency or a licence. Never commit tokens.

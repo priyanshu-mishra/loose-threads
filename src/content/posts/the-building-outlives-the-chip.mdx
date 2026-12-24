@@ -1,0 +1,89 @@
+---
+title: The building outlives the chip
+date: 2026-12-24T12:02:00Z
+summary: Everyone argues about how fast AI chips lose their value. The longer debt sits on the building around them, and it depends on a tenant who can leave every four years.
+topics: [risk, ai]
+draft: false
+sources:
+  - { id: amzn, author: Amazon, year: 2025, title: 'Annual report for 2024: accounting policies', url: 'https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/R10.htm' }
+  - { id: meta, author: Meta Platforms, year: 2026, title: Annual report for 2025 (Form 10-K), url: 'https://fortune.com/company-assets/1548/quartr/annual-report-10-k-b7912-2026-01-29-11-26-03.pdf' }
+  - { id: burry, author: Fortune, year: 2025, title: Michael Burry on AI depreciation, url: 'https://fortune.com/2025/11/13/the-big-short-investor-closing-scion-ai-bubble-depreciation-explained/' }
+  - { id: semi, author: SemiAnalysis, year: 2026, title: 'The great GPU shortage: rental capacity', url: 'https://newsletter.semianalysis.com/p/the-great-gpu-shortage-rental-capacity' }
+  - { id: cw, author: CoreWeave, year: 2026, title: Annual report for 2025 (Form 10-K), url: 'https://s205.q4cdn.com/133937190/files/doc_financials/2025/q4/CoreWeave-Inc-FY25-10-K-7.pdf' }
+  - { id: ddtl, author: CoreWeave, year: 2026, title: CoreWeave closes $8.5 billion financing facility, url: 'https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-Landmark-8-5-Billion-Financing-Facility-Achieving-First-Investment-Grade-Rated-GPU-backed-Financing/default.aspx' }
+  - { id: bis, author: Mathias Drehmann and Egemen Eren, year: 2026, title: 'Building AI on credit: structures and spillovers (BIS Bulletin 140)', url: 'https://www.bis.org/publications/bulletin-140-building-ai-credit-structures-and-spillovers.pdf' }
+  - { id: svn, author: Stijn Van Nieuwerburgh, year: 2026, title: 'Financing the AI Buildout (Brookings conference draft, September 2026)', url: 'https://www.brookings.edu/wp-content/uploads/2026/09/4c_Van-Nieuwerburgh.pdf' }
+  - { id: moodys, author: Fortune, year: 2026, title: The $662 billion in data centre leases that have not started, url: 'https://fortune.com/2026/02/25/hyperscaler-risk-off-balance-sheet-662-billion-data-center-commitments-meta-amazon-microsoft-oracle-alphabet/' }
+  - { id: boe, author: Bank of England, year: 2026, title: 'Financial Stability Report, November 2026', url: 'https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026' }
+  - { id: telecom, author: 'Elise Couper, John Hejkal and Alexander Wolman', year: 2003, title: Boom and bust in telecommunications, url: 'https://www.richmondfed.org/-/media/richmondfedorg/publications/research/economic_quarterly/2003/fall/pdf/wolman.pdf' }
+---
+
+There is an argument about AI that sounds like bookkeeping and is really about hundreds of billions of dollars. How long does a chip last?
+
+It matters because of depreciation. If you pay for a server today and say that it lasts six years, you charge a sixth of the price against your profit each year. Say three years, and the charge doubles.^[A server for $60,000 costs $10,000 a year over six years and $20,000 over three. The cash leaves on the first day in both cases.] The server is the same. The profit is not.
+
+The big companies have been changing their answers. Meta moved its servers to 5.5 years from January 2025, which cut that year’s depreciation by $2.92 billion.[@meta] Amazon went from five years to six in 2024. A year later it moved part of its fleet back to five, and gave the pace of AI development as the reason.[@amzn] Two of the best-informed buyers in the world looked at the same kind of machine and moved in opposite directions.
+
+The investor Michael Burry thinks that the long lives are a way to flatter earnings, and put the understatement at $176 billion between 2026 and 2028.[@burry]
+
+He may be right. I think that the chip is the wrong thing to watch.
+
+## Old chips are not dying on schedule
+
+If AI chips were worthless after three years, the H100 would be a good place to see it. It went on sale in 2022, and there have been better ones since.
+
+SemiAnalysis, which tracks the market, put a one-year rental contract at about $1.70 an hour in October 2025. By March 2026 it was about $2.35.[@semi] It went *up*. A shortage can do that, and a shortage can end, so this is no proof of a long life. But it is hard to square with a simple story in which each new chip kills the last.
+
+And the lenders have mostly protected themselves. CoreWeave, which rents out AI computing, borrows against its chips. Its customers sign for about five years and pay whether they use the machines or not.[@cw] One of its loans, for $8.5 billion, runs out in March 2032.[@ddtl] That is short debt, on a short-lived thing, with a contract behind it. If I were lending on something that goes out of date, that is how I would want to do it.
+
+So where is the long debt?
+
+## Four years at a time
+
+In the building.
+
+Take the best-documented case. Meta is putting up a vast data centre in Louisiana, called Hyperion. Meta does not own most of it. A separate company does, and that company sold $27.3 billion of bonds to pay for it. Meta’s own balance sheet does not show the company as part of the group.[@bis]
+
+The lease starts in 2029. It can run for twenty years. But Meta has promised only the first four, and after that it can renew, four years at a time.[@meta] The bonds need it to stay until 2049, which means that Meta has to say yes four times.[@svn]
+
+<Lives />
+
+This is the mismatch that I find interesting. It is not that the chips wear out before the loan is repaid. The chips are not even in the deal.[@svn] It is that a loan that runs to 2049 rests on a promise of four years.
+
+Bankers saw that too, of course. So Meta added a guarantee: if it leaves early and the building is worth less than an agreed amount, it makes up the difference. The guarantee starts at about $28 billion and shrinks over time. In its accounts Meta says that having to pay is not probable.[@meta] It covers the first sixteen years.[@bis]
+
+Investors still charged for that freedom to leave. The bonds paid 2.25 percentage points more than government debt, against 0.9 to 1 point for Meta’s own long bonds.[@bis] The same company stands behind both, more or less. The extra is the price of “more or less”.
+
+## What four yeses are worth
+
+I do not know how likely Meta is to renew. Nobody outside it does. But the shape of the promise is easy to play with.
+
+<Renewal />
+
+At 95% each time, the chance of all four is 81%. At 85% it is about a coin toss. That is not a forecast, and the guarantee exists for exactly this reason. It shows what kind of risk this is, though. It is not a slow leak like depreciation. It arrives on a date, all at once, when somebody in a meeting decides whether the site is still worth it.
+
+And one lease is one meeting. If several companies come to the same view of AI in the same year, the meetings are not independent. That is the thing that caught out lenders in 2008: not that each loan was bad, but that they went bad together.
+
+## How big is it?
+
+Big enough that central banks now write about it. Moody’s counted $662 billion of leases that the largest technology companies had signed at the end of 2025 and that had not started yet.[@moodys] These sit in the notes of the accounts and not on the balance sheet. The Bank of England expected the biggest cloud companies alone to issue more than $305 billion of bonds in 2026.[@boe]
+
+Stijn Van Nieuwerburgh, who studies property finance, compared the build-out with older American ones, by what each cost in an average year as a share of the economy. In his September draft the figures are 0.66% for canals, 2.24% for railways, 1.10% for telecoms, and 3.63% for AI data centres between 2025 and 2032.[@svn] A later version brings the last one down to about 3.2%.[@bis] It is a projection, and projections of this kind have been wrong in both directions.
+
+## The last time
+
+The telecoms boom is the comparison that everybody reaches for. The part that is usually told is that the cables were laid too early and somebody bought them cheaply. The part that gets left out is how fast the money went.
+
+American investment in communications equipment rose from $62 billion in 1996 to over $135 billion a year at the end of 2000, in 1996 dollars. A year later it was under $93 billion. The young companies that had been set up to compete with the old phone monopolies were worth $86.4 billion together in 1999, and $3.77 billion in February 2002.[@telecom]
+
+The cables were fine. Glass does not go out of date in two years. What failed was the assumption about who would be paying to use it, and when.
+
+## The case against me
+
+I think that this is a fair worry and not a prediction, so here is the other side.
+
+The tenants are some of the most profitable companies that have ever existed, which the telecoms start-ups were not. The guarantee is real. A data centre has land, a grid connection and cooling, and power is the thing that everyone is short of, so a building might be *easier* to let again in 2033 than it is now. And if the debt is held by insurers and pension funds that can wait, a fall in price is a bad year for them and not a bank run.
+
+I would change my mind if the first renewals came early and long. I would worry more if new deals had shorter first terms, or weaker guarantees, and the bonds sold just as easily.
+
+The question to ask about an AI investment is not how long the chip lasts. Ask how long the promise lasts, and what was borrowed against the years after it.

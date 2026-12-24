@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { clothOf } from './cloth.ts';
+import { artOf } from './art.ts';
 import { TOPICS, type Topic } from './topics.ts';
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -8,9 +8,11 @@ export const PORTFOLIO = 'https://github.com/priyanshu-mishra/Portfolio';
 export const url = (p = '') => `${BASE}/${p}`;
 export const abs = (p = '') => `${SITE}${url(p)}`;
 
+/** Words a reader reads: no figures, link addresses, citations or comments. */
+const count = (body: string) => body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/<Figure[\s\S]*?<\/Figure>/g, ' ').replace(/^<[^>]+\/>$/gm, ' ').replace(/\]\([^)\s]+\)/g, ']').replace(/\[@[^\]]*\]/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 export function facts(p: CollectionEntry<'posts'>) {
-  const cloth = clothOf(p.body ?? '');
-  return { slug: p.id, ...p.data, cloth, words: cloth.length, minutes: Math.max(1, Math.round(cloth.length / 230)), topic: p.data.topics[0] as Topic };
+  const words = count(p.body ?? '');
+  return { slug: p.id, ...p.data, art: artOf(p.id), words, minutes: Math.max(1, Math.round(words / 230)), topic: p.data.topics[0] as Topic };
 }
 export type Post = ReturnType<typeof facts>;
 
@@ -22,5 +24,6 @@ export async function allPosts() {
 }
 export const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const iso = (d: Date) => d.toISOString().slice(0, 10);
+export const length = (p: Post) => `${p.minutes} minute read${p.sources.length ? `, ${p.sources.length} sources` : ''}`;
 export const label = (t: Topic) => TOPICS[t].label;
 export const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

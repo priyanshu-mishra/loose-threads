@@ -1,44 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { BALL, inks, picture, vars } from '../lib/art.ts';
 import { TOPICS, TOPIC_IDS } from '../lib/topics.ts';
-import { allPosts, day, facts, iso, label, url } from '../lib/posts.ts';
-const posts = (await allPosts()).map(facts), used = TOPIC_IDS.filter((t) => posts.some((p) => p.topics.includes(t)));
-const line = (p: (typeof posts)[number]) => `${p.minutes} minute read${p.sources.length ? `, ${p.sources.length} sources` : ''}`;
+import { allPosts, facts, label, length, url } from '../lib/posts.ts';
+const posts = (await allPosts()).map(facts), used = TOPIC_IDS.filter((t) => posts.some((p) => p.topics.includes(t))), lead = posts.slice(0, 6);
+const looks = [BALL, ...lead.map((p) => p.art)].map((a) => ({ ...a, on: inks(a).on }));
 ---
-<Base title="Loose threads: notes by Priyanshu Mishra" description="Notes on AI safety, AI agents, risk, music and building things, with a source for every claim that needs one." here="Posts">
+<Base title="Loose threads: notes by Priyanshu Mishra" description="Notes on AI safety, AI agents, risk, music and building things, with a source for every claim that needs one." here="Posts" over={looks[0].on}>
   <main id="main">
-    <div class="hang" aria-hidden="true"><canvas id="cloth"></canvas><div class="tag"></div></div>
-    <div class="intro">
-      <h1>Loose threads</h1>
-      <div>
-        <p>I’m Priyanshu Mishra, a FinTech student in Frankfurt. I write here about AI safety, where AI models are heading, risk, music and the things I build.</p>
-        <p>The cloth is the writing. Each panel is one post with a stitch for every word: longer words are darker, and a bright stitch marks a place where I cite a source. Pull it about, or press a panel to read it.</p>
-      </div>
-    </div>
-    <fieldset class="dyes" aria-label="Show posts about">
-      <label><input type="radio" name="topic" value="" checked /><i style="--dye:var(--fg)"></i>Everything</label>
-      {used.map((t) => <label><input type="radio" name="topic" value={t} /><i style={`--dye:${TOPICS[t].dye}`}></i>{TOPICS[t].label}</label>)}
-    </fieldset>
-    <ul class="posts">
-      {posts.map((p) => (
-        <li data-topics={p.topics.join(' ')} style={`--dye:${TOPICS[p.topic].dye}`} class:list={{ 'is-draft': p.draft }}>
-          <a href={url(`${p.slug}/`)} data-title={p.title} data-line={line(p)}>
-            <canvas aria-hidden="true" data-cloth={p.cloth} data-dye={TOPICS[p.topic].dye} data-stitch={TOPICS[p.topic].stitch} data-mends={p.mends.length}></canvas>
-            <div><h2>{p.title}</h2><p>{p.summary}</p></div>
-            <p class="meta"><b>{label(p.topic)}</b><br /><time datetime={iso(p.date)}>{day(p.date)}</time><br />{line(p)}</p>
-          </a>
-        </li>
+    <div class="reel" style={`--on:${looks[0].on};--ground:${looks[0].ground}`}>
+      <div class="stage" aria-hidden="true"><canvas data-looks={JSON.stringify(looks)}></canvas></div>
+      <section class="pane first" style={vars(BALL)}>
+        <div class="still" set:html={picture(BALL)} />
+        <div class="say">
+          <h1>Loose threads</h1>
+          <p>I’m Priyanshu Mishra, a FinTech student in Frankfurt. I pull at things until they come apart: AI safety, where AI models are heading, risk, music and what I build.</p>
+          <p class="hint">Every picture here is one thread. Scroll and it draws the next one, or grab it and pull.</p>
+        </div>
+      </section>
+      {lead.map((p) => (
+        <section class="pane" style={vars(p.art)}>
+          <div class="still" set:html={picture(p.art)} />
+          <div class="say">
+            <h2><a href={url(`${p.slug}/`)}>{p.title}</a></h2>
+            <p>{p.summary}</p>
+            <p class="go"><a href={url(`${p.slug}/`)} aria-hidden="true" tabindex="-1">Read it</a> <span>{label(p.topic)}, {length(p)}</span></p>
+          </div>
+        </section>
       ))}
-    </ul>
+    </div>
+    <section class="all">
+      <h2 id="all">All {posts.length} posts</h2>
+      <fieldset class="topics" aria-label="Show posts about">
+        <label><input type="radio" name="topic" value="" checked />Everything</label>
+        {used.map((t) => <label><input type="radio" name="topic" value={t} />{TOPICS[t].label}</label>)}
+      </fieldset>
+      <ul class="covers">{posts.map((p) => <li data-topics={p.topics.join(' ')} class:list={{ 'is-draft': p.draft }}><Cover p={p} /></li>)}</ul>
+    </section>
   </main>
 </Base>
 <script>
-  import { hang } from '../scripts/loom.ts';
-  import { paintAll } from '../scripts/swatches.ts';
-  paintAll();
-  hang(document.querySelector('#cloth')!, document.querySelector('.hang .tag')!);
-  const pick = (t: string) => document.querySelectorAll<HTMLElement>('.posts > li').forEach((li) => { li.hidden = !!t && !li.dataset.topics!.split(' ').includes(t); });
-  const inputs = [...document.querySelectorAll<HTMLInputElement>('.dyes input')];
+  import { thread, type Look } from '../scripts/thread.ts';
+  const reel = document.querySelector<HTMLElement>('.reel')!, canvas = reel.querySelector('canvas')!, looks: (Look & { on: string })[] = JSON.parse(canvas.dataset.looks!), panes = [...reel.querySelectorAll<HTMLElement>('.pane')];
+  const at = () => Math.max(0, panes.findLastIndex((p) => p.getBoundingClientRect().top < innerHeight * 0.55));
+  const line = thread(canvas, looks, (w, h) => { if (w < 820) { const s = Math.min(w / 1000, (h * 0.44) / 800); return { x: (w - 1000 * s) / 2, y: h * 0.115, s }; } const s = Math.min((w * 0.56) / 1000, (h * 0.88) / 800); return { x: w - 1000 * s - w * 0.01, y: (h - 800 * s) / 2 + 14, s }; }, at());
+  if (line) {
+    reel.classList.add('live'); let raf = 0;
+    const go = () => { raf = 0; const i = at(); line.show(i); reel.style.setProperty('--on', looks[i].on); reel.style.setProperty('--ground', looks[i].ground); document.querySelector<HTMLElement>('.bar')!.style.setProperty('--bar', looks[i].on); };
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(go); }, { passive: true }); go();
+  }
+  else reel.classList.add('flat');
+  const pick = (t: string) => document.querySelectorAll<HTMLElement>('.covers > li').forEach((li) => { li.hidden = !!t && !li.dataset.topics!.split(' ').includes(t); });
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('.topics input')];
   inputs.forEach((i) => i.addEventListener('change', () => { pick(i.value); history.replaceState(null, '', i.value ? `#${i.value}` : location.pathname); }));
-  const from = inputs.find((i) => i.value && `#${i.value}` === location.hash); if (from) { from.checked = true; pick(from.value); }
+  const from = inputs.find((i) => i.value && `#${i.value}` === location.hash); if (from) { from.checked = true; pick(from.value); from.scrollIntoView({ block: 'start' }); }
 </script>

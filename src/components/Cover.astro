@@ -1,0 +1,14 @@
+---
+/** A post in a list: its picture, its title and what it is about. */
+import { vars } from '../lib/art.ts';
+import { print } from '../lib/prints.ts';
+import { day, iso, label, length, url, type Post } from '../lib/posts.ts';
+interface Props { p: Post; small?: boolean }
+const { p, small = false } = Astro.props;
+---
+<a class="cover" href={url(`${p.slug}/`)} style={vars(p.art)}>
+  <span class="pic" set:html={print(p.slug, small ? 19 : 15)} />
+  <h3>{p.title}</h3>
+  {!small && <p>{p.summary}</p>}
+  <p class="meta"><b>{label(p.topic)}</b> <time datetime={iso(p.date)}>{day(p.date)}</time>, {length(p)}</p>
+</a>

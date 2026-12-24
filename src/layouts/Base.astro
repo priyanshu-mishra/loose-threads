@@ -4,8 +4,8 @@ import '@fontsource-variable/literata/opsz.css';
 import '@fontsource-variable/literata/opsz-italic.css';
 import '../style.css';
 import { abs, url } from '../lib/posts.ts';
-interface Props { title: string; description: string; path?: string; image?: string; type?: string; ld?: object; here?: string }
-const { title, description, path = '', image = 'og/cloth.png', type = 'website', ld, here = '' } = Astro.props;
+interface Props { title: string; description: string; path?: string; image?: string; type?: string; ld?: object; here?: string; over?: string }
+const { title, description, path = '', image = 'og/thread.png', type = 'website', ld, here = '', over } = Astro.props;
 const nav = [['', 'Posts'], ['sources/', 'Sources'], ['mends/', 'Mends'], ['about/', 'About']] as const;
 ---
 <!doctype html>
@@ -23,19 +23,20 @@ const nav = [['', 'Posts'], ['sources/', 'Sources'], ['mends/', 'Mends'], ['abou
     <meta property="og:url" content={abs(path)} /><meta property="og:image" content={abs(image)} />
     <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#E9EBF4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#12142A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FBFAFE" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#14122B" media="(prefers-color-scheme: dark)" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <header class="bar">
+    <header class:list={['bar', { over }]} style={over && `--bar:${over}`}>
       <a class="mark" href={url()}>Loose threads</a>
       <nav aria-label="Site">{nav.map(([p, t]) => <a href={url(p)} aria-current={here === t ? 'page' : undefined}>{t}</a>)}</nav>
     </header>
     <slot />
     <footer class="foot">
-      <p>Written by Priyanshu Mishra in Frankfurt.</p>
-      <p><a href={url('feed.xml')}>RSS</a> <a href="https://github.com/priyanshu-mishra">GitHub</a> <a href="https://github.com/priyanshu-mishra/loose-threads">How this site is built</a></p>
+      <p>Priyanshu Mishra, Frankfurt.</p>
+      <p><a href={url('feed.xml')}>RSS</a> <a href="https://github.com/priyanshu-mishra">GitHub</a> <a href="https://github.com/priyanshu-mishra/loose-threads">The code</a></p>
     </footer>
   </body>
 </html>

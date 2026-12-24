@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { BALL, vars } from '../lib/art.ts';
+import { print } from '../lib/prints.ts';
 ---
-<Base title="About | Loose threads" description="What this blog is, how the cloth is made and how posts are written and checked." path="about/" here="About">
+<Base title="About | Loose threads" description="What this blog is, how the cloth is made and how posts are written and checked." path="about/" here="About" over="#FFFFFF">
+  <div class="strip" aria-hidden="true" style={vars(BALL)} set:html={print('thread')} />
   <main id="main" class="plain">
     <h1>About</h1>
-    <p>This is the blog of Priyanshu Mishra, a FinTech master’s student in Frankfurt. The posts are the long version of things I keep thinking about: whether AI systems can be checked, what agents can really do, how risk gets measured, and what I learned from building something.</p>
-    <h2>How to read the cloth</h2>
-    <p>Every post is woven from its own text, in order. One word is one stitch. An odd number of letters passes over, an even number passes under, and longer words are darker. A solid band is a heading. A bright stitch is a source. Nothing is random, so two posts never look the same, and a post with no sources looks plain.</p>
-    <h2>How posts are made</h2>
-    <p>I choose the subjects. Claude, an AI model made by Anthropic, helps me research and draft, and it wrote much of the text and the code here. That matters when a post is about AI companies, Anthropic included, so the sources are linked at the point where each claim is made. You can check every one without trusting me or the model.</p>
-    <p>Numbers come from the source itself, not from someone else’s summary of it. If a post is wrong I <a href="/loose-threads/mends/">mend it in public</a>.</p>
+    <p>This is the blog of Priyanshu Mishra, a FinTech master’s student in Frankfurt. The posts are the long version of things I keep thinking about: whether AI systems can be checked, what agents can really do, how risk gets measured, why music feels the way it does, and what I learned from building something.</p>
+    <h2>The pictures</h2>
+    <p>Every picture is one line that never lifts. It comes in at the top, draws the post, and leaves at the bottom. A small program turns that line into yarn: three strands twisted round each other, with stray fibres, light from the left and a shadow on the cloth. On the front page you can take hold of it.</p>
+    <h2>The numbers</h2>
+    <p>Each number links to where it comes from, at the point where I use it, and I try to give a study’s limits next to its result. Some sources have an interest in what they say, such as an AI company writing about its own model. I point that out when it matters.</p>
+    <p>If something is wrong I <a href="/loose-threads/mends/">mend it in public</a>. You can <a href="https://github.com/priyanshu-mishra/loose-threads/issues/new">tell me on GitHub</a>.</p>
     <h2>Reusing it</h2>
     <p>The code is on <a href="https://github.com/priyanshu-mishra/loose-threads">GitHub</a>. New posts are also in the <a href="/loose-threads/feed.xml">RSS feed</a>.</p>
   </main>

@@ -10,7 +10,7 @@ const posts = defineCollection({
     /** A future date holds the post back; the site rebuilds every morning, so it comes out on the day. */
     date: z.coerce.date(),
     summary: z.string().min(1),
-    /** The first one gives the cloth its dye. */
+    /** The first one is the main one. */
     topics: z.array(z.enum(TOPIC_IDS)).min(1),
     draft: z.boolean().default(false),
     /** Numbered in this order. Cite one in the text with [@id]. */

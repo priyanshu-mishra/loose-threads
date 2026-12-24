@@ -1,0 +1,110 @@
+---
+title: Your agent bought the wrong thing
+date: 2026-12-24T12:00:00Z
+summary: Payment law is built around one question, did you approve this? An AI agent that shops for you makes it surprisingly hard to answer.
+topics: [ai, risk]
+draft: false
+sources:
+  - { id: psd2, author: European Union, year: 2015, title: 'Directive (EU) 2015/2366 on payment services (PSD2)', url: 'https://publications.europa.eu/resource/celex/32015L2366' }
+  - { id: crd, author: European Union, year: 2011, title: 'Directive 2011/83/EU on consumer rights', url: 'https://publications.europa.eu/resource/celex/32011L0083' }
+  - { id: rege, author: US Consumer Financial Protection Bureau, year: 2026, title: 'Regulation E, section 1005.2: definitions', url: 'https://www.law.cornell.edu/cfr/text/12/1005.2' }
+  - { id: regecom, author: US Consumer Financial Protection Bureau, year: 2026, title: 'Regulation E: official interpretations', url: 'https://www.law.cornell.edu/cfr/text/12/appendix-Supplement_I_to_part_1005' }
+  - { id: tila, author: United States Code, year: 2026, title: '15 U.S.C. 1643: liability of the holder of a credit card', url: 'https://www.law.cornell.edu/uscode/text/15/1643' }
+  - { id: tiladef, author: United States Code, year: 2026, title: '15 U.S.C. 1602: definitions', url: 'https://www.law.cornell.edu/uscode/text/15/1602' }
+  - { id: psr, author: European Parliament, year: 2026, title: New EU payment rules for better protection against fraud and hidden fees, url: 'https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/new-eu-payment-rules-for-better-protection-against-fraud-and-hidden-fees' }
+  - { id: houthoff, author: Houthoff, year: 2026, title: 'PSD3 and PSR adopted: what changes for the payments market', url: 'https://www.houthoff.com/insights/news/psd3-and-psr-adopted-what-changes-for-the-payments-market/' }
+  - { id: ap2, author: Google and others, year: 2026, title: 'Agent Payments Protocol: specification', url: 'https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md' }
+  - { id: ap2news, author: Google Cloud, year: 2025, title: Powering AI commerce with the new Agent Payments Protocol, url: 'https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol' }
+  - { id: visa, author: Visa, year: 2025, title: Visa Intelligent Commerce (press release), url: 'https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21361.html' }
+  - { id: mastercard, author: PYMNTS, year: 2025, title: Mastercard debuts Agent Pay, url: 'https://www.pymnts.com/mastercard/2025/mastercard-debuts-agent-pay-to-promote-agentic-commerce-future/' }
+  - { id: ap2sec, author: Google and others, year: 2026, title: 'Agent Payments Protocol: security and privacy considerations', url: 'https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/security_and_privacy_considerations.md' }
+  - { id: magentic, author: Gagan Bansal and others, year: 2025, title: 'Magentic Marketplace: an open-source environment for studying agentic markets', url: 'https://arxiv.org/html/2510.25779v1' }
+  - { id: buying, author: Amine Allouah and others, year: 2025, title: What is your AI agent buying?, url: 'https://arxiv.org/html/2508.02630v3' }
+  - { id: moffatt, author: CBC News, year: 2024, title: Air Canada found liable for chatbot’s bad advice on plane tickets, url: 'https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416' }
+  - { id: enbanc, author: US Court of Appeals for the Ninth Circuit, year: 2026, title: 'Amazon v. Perplexity: order denying rehearing', url: 'https://www.courthousenews.com/wp-content/uploads/2026/09/amazon-perplexity-no-rehearing.pdf' }
+  - { id: ninth, author: US Court of Appeals for the Ninth Circuit, year: 2026, title: Amazon v. Perplexity, url: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf' }
+---
+
+You tell an assistant: running shoes, size 43, under €120. It buys a pair for €118. They are the right size, and they are for trail running, and you live in a city. Did you approve that payment?
+
+You approved something. Whether you approved *this* is a question that payment law has never had to ask in quite this way. I study FinTech, not law, so take what follows as a careful reading of the rules and not as legal advice.
+
+## The question under everything
+
+Most of the protection that you have when money leaves your account hangs on one word: authorised.
+
+In the EU a payment is authorised if you consented to it, in the form that you agreed with your bank.[@psd2] If you did not, the bank has to give the money back by the end of the next working day, and your own loss is capped at €50 unless you were grossly negligent or dishonest. It is also the bank that has to prove its case, and a record showing that your card was used is not necessarily enough.
+
+If you did consent, almost all of that falls away. You are left with the shop.
+
+It is a clean line, and it was drawn for two situations: you paid, or a thief did. An agent is neither. It has your permission, it is not you, and it can be wrong in ways that a thief is not.
+
+<WhoPays />
+
+## America answers a different way
+
+US rules have a phrase for this, and it was written with people in mind. If you give somebody your card or your code and they spend more than you agreed, that does not count as unauthorised until you have told the bank that they are no longer allowed.[@rege] The official commentary uses the plain words: you are “fully liable”.[@regecom]
+
+Think of lending your card to a nephew for milk, and he comes back with a television. The law says that you should have picked a better nephew.
+
+Swap the nephew for a piece of software and the logic still holds on paper. You handed it the means to pay. For credit cards the wording differs, and turns on whether the person had “actual, implied, or apparent authority”.[@tiladef] Your loss is capped at $50 if they did not.[@tila] An agent that you set up yourself looks very much as if it had authority.
+
+I do not know of a court that has decided this for an AI agent. The rules could also be read more kindly. But the starting point is less comfortable than most people would guess.
+
+## Europe has just rewritten its rules
+
+The timing is odd. On 15 December 2026 the European Parliament approved a new set of payment rules.[@psr] They do a lot about fraud. One law firm’s summary does not mention AI agents, and expects the rules to apply from about the end of 2028.[@houthoff]
+
+So the law for the first years of shopping by agent is likely to be the law for shopping by hand.
+
+One existing rule already strains. For most online payments a European bank has to check that it is really you, with two factors, and tie that check to a specific amount and a specific payee.[@psd2] That works when you are looking at a checkout page. If the whole point of the agent is that you are asleep, somebody has to decide what your tap on the phone last Tuesday covered.
+
+## A signed shopping list
+
+The industry’s answer is to write the permission down. Google’s Agent Payments Protocol, announced with more than 60 partners in September 2025,[@ap2news] has the agent carry a mandate: a signed, tamper-evident record of what you asked for. It might be exact, or it might be open, like “shoes, under €120”.[@ap2] Visa[@visa] and Mastercard[@mastercard] have schemes of their own.
+
+I think that this is good engineering,^[It also protects shops. A signed mandate is evidence that the order was real, which a shop does not have when a script simply types in a card number.] and that it answers a different question from the one people will ask.
+
+A mandate proves what you said. It can show that the agent stayed under €120 and that nobody changed the order on the way. It cannot show that you meant trail shoes. The specification is honest about its edges: how to settle disputes is outside its scope.[@ap2] And the document about security assumes that prompt injection, where a web page slips instructions to your agent, cannot be prevented.[@ap2sec]
+
+So there are three layers, and they come apart:
+
+- **What was allowed.** The mandate can prove it.
+- **What was said.** The mandate can prove that too.
+- **What was meant.** Nobody has a record of this, including you.
+
+A thief breaks the first. A bad agent breaks only the third.
+
+## Agents do not shop like us
+
+It would matter less if agents chose well. The early tests were not encouraging, though the newest models do better.
+
+Microsoft built a pretend market with buying agents and selling agents. The buyers had a strong habit of taking the first acceptable offer: depending on the model, they picked the first proposal between 60% and 100% of the time.[@magentic] Being quick mattered more than being good.
+
+Another team put models in front of a mock shop page. In one test one of several near-identical products had a slightly better rating, by 0.1 of a star, and was plainly the right choice. One missed it 72% of the time.
+
+<ShelfTest />
+
+The good news is in the same paper: the newest models it tried, from late 2025, almost never got this one wrong. The bad news is that there are other ways in. The team let an AI rewrite a product’s description without changing the product. In most cases nothing much happened. For one model, the share of simulated purchases rose by 15 points on average.[@buying] People can be nudged too, and shops have been doing it to us for a century. What is new is that every copy of a model has the same weakness on the same day. Work out what one of them likes, and you have worked out a million customers.
+
+## Two cases that point somewhere
+
+In 2024 a Canadian tribunal heard from a man whose airline’s chatbot had told him the wrong refund rule. The airline argued, in effect, that the chatbot was responsible for its own words. The tribunal did not accept that, and Air Canada had to pay him about 812 Canadian dollars in all.[@moffatt]
+
+That is the seller’s bot. In August 2026 an American appeals court looked at the buyer’s. Amazon had obtained an order to stop Perplexity’s shopping agent from using its site, and the court threw the order out. Part of its reasoning was that the agent is a tool that the customer is using.[@ninth] The case was about access to a website, and the court said that it was not deciding who is liable for what the agent does. Amazon asked for a rehearing and was refused in September.[@enbanc]
+
+Neither case decides who pays when your agent buys the wrong thing. My guess is that they lean the same way. The software is not a person who can take the blame, so the mistake belongs to whoever sent it. When it is their chatbot, that is good for you. When it is your agent, it is not.
+
+## What I would want
+
+If I were designing one of these, I would worry less about proof and more about undoing.
+
+**Make the first purchase reversible.** A delay of an hour before the money really moves would fix more bad orders than a better signature.
+
+**Say the limit back.** “I can spend up to €120 at any shop, and I will not check whether it can be returned” is a sentence that most people would stop and edit.
+
+**Decide who pays before it happens.** Cards became normal partly because somebody else carried the loss when they were stolen. Whoever wants people to trust agents could make the same offer.
+
+There is a fair argument against all of this: nothing here is new, you chose the tool, and grown-ups are responsible for their tools. For a hammer I agree. I am less sure about a tool that reads advertisements.
+
+As for the shoes: in the EU you can normally change your mind about an online order within 14 days, and send them back.[@crd] That is a rule about shopping. If you miss it, and argue with your bank instead, I think that you would lose. You asked for size 43 under €120, and that is what came.

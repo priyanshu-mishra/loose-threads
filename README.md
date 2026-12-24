@@ -4,7 +4,7 @@ The blog of Priyanshu Mishra: AI safety, AI agents and models, risk, music, and 
 
 **Read it: https://priyanshu-mishra.github.io/loose-threads/**
 
-Every post is woven from its own words. One word is one stitch, longer words are darker, headings are solid bands, and a bright stitch marks a cited source. The front page sews all of the posts into one cloth that you can pull about.
+Every post has a picture made of one line that never lifts. A small WebGL program turns the line into yarn, and on the front page one thread pulls itself out of each picture and into the next.
 
 ## Write something
 
@@ -37,7 +37,7 @@ Set `draft: false` when it is ready, then commit and push. The `/write/` page al
 | `Some words.^[An aside.]` | A note in the margin |
 | `date:` in the future | The post waits and comes out that morning |
 | `draft: true` | Saved here, never shown on the site (the file is still public on GitHub) |
-| `mends: [{ date, note }]` | A public correction, on the post, on the Mends page and as a darn in the cloth |
+| `mends: [{ date, note }]` | A public correction, on the post and on the Mends page |
 | `<PromptRates />` | A figure. The names are in `src/components/figures.ts` |
 
 `npm test` refuses a post that cites a source it does not list, lists one it never cites, links to a missing post, or still has text from the template. Every Monday a job asks each cited page whether it still exists.
@@ -46,8 +46,8 @@ Set `draft: false` when it is ready, then commit and push. The `/write/` page al
 
 The portfolio reads [`articles.json`](https://priyanshu-mishra.github.io/loose-threads/articles.json) and lists the posts by itself. Nothing has to be changed there when you publish.
 
-## Who wrote what
+## Giving a post its picture
 
-Priyanshu chooses the subjects. Claude, an AI model by Anthropic, helped to research and draft the posts and wrote much of the code. The [About page](https://priyanshu-mishra.github.io/loose-threads/about/) says so too. The editor at `/write/` is [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (MIT).
+Add the post's slug to `ART` in `src/lib/art.ts`, with a path and two colours. The path is an ordinary SVG path in a box 1000 wide and 800 high, with one `M`. Start it at `M640 -260` and end it at `640 1060`, so that it joins the pictures above and below. Without an entry, a post gets the ball of thread. Then photograph the yarn for the lists and share pictures: with `npm run dev` running here, run `node scripts/blog-prints.mjs ../loose-threads` in the portfolio. Until you do, the lists show a plain drawing.
 
-No licence has been chosen yet for the code or the writing.
+The editor at `/write/` is [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (MIT). No licence has been chosen yet for the code or the writing.
