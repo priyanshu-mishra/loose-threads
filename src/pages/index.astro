@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { TOPICS, TOPIC_IDS } from '../lib/topics.ts';
+import { allPosts, day, facts, iso, label, url } from '../lib/posts.ts';
+const posts = (await allPosts()).map(facts), used = TOPIC_IDS.filter((t) => posts.some((p) => p.topics.includes(t)));
+const line = (p: (typeof posts)[number]) => `${p.minutes} minute read${p.sources.length ? `, ${p.sources.length} sources` : ''}`;
+---
+<Base title="Loose threads: notes by Priyanshu Mishra" description="Notes on AI safety, AI agents, risk, music and building things, with a source for every claim that needs one." here="Posts">
+  <main id="main">
+    <div class="hang" aria-hidden="true"><canvas id="cloth"></canvas><div class="tag"></div></div>
+    <div class="intro">
+      <h1>Loose threads</h1>
+      <div>
+        <p>I’m Priyanshu Mishra, a FinTech student in Frankfurt. I write here about AI safety, where AI models are heading, risk, music and the things I build.</p>
+        <p>The cloth is the writing. Each panel is one post with a stitch for every word: longer words are darker, and a bright stitch marks a place where I cite a source. Pull it about, or press a panel to read it.</p>
+      </div>
+    </div>
+    <fieldset class="dyes" aria-label="Show posts about">
+      <label><input type="radio" name="topic" value="" checked /><i style="--dye:var(--fg)"></i>Everything</label>
+      {used.map((t) => <label><input type="radio" name="topic" value={t} /><i style={`--dye:${TOPICS[t].dye}`}></i>{TOPICS[t].label}</label>)}
+    </fieldset>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li data-topics={p.topics.join(' ')} style={`--dye:${TOPICS[p.topic].dye}`} class:list={{ 'is-draft': p.draft }}>
+          <a href={url(`${p.slug}/`)} data-title={p.title} data-line={line(p)}>
+            <canvas aria-hidden="true" data-cloth={p.cloth} data-dye={TOPICS[p.topic].dye} data-stitch={TOPICS[p.topic].stitch} data-mends={p.mends.length}></canvas>
+            <div><h2>{p.title}</h2><p>{p.summary}</p></div>
+            <p class="meta"><b>{label(p.topic)}</b><br /><time datetime={iso(p.date)}>{day(p.date)}</time><br />{line(p)}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
+<script>
+  import { hang } from '../scripts/loom.ts';
+  import { paintAll } from '../scripts/swatches.ts';
+  paintAll();
+  hang(document.querySelector('#cloth')!, document.querySelector('.hang .tag')!);
+  const pick = (t: string) => document.querySelectorAll<HTMLElement>('.posts > li').forEach((li) => { li.hidden = !!t && !li.dataset.topics!.split(' ').includes(t); });
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('.dyes input')];
+  inputs.forEach((i) => i.addEventListener('change', () => { pick(i.value); history.replaceState(null, '', i.value ? `#${i.value}` : location.pathname); }));
+  const from = inputs.find((i) => i.value && `#${i.value}` === location.hash); if (from) { from.checked = true; pick(from.value); }
+</script>

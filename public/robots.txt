@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://priyanshu-mishra.github.io/loose-threads/sitemap.xml

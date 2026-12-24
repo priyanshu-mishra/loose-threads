@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { allPosts, day, facts, iso, url } from '../lib/posts.ts';
+const list = (await allPosts()).map(facts).flatMap((p) => p.mends.map((m) => ({ ...m, p }))).sort((a, b) => b.date.getTime() - a.date.getTime());
+---
+<Base title="Mends | Loose threads" description="Corrections and changes made to posts after they were published." path="mends/" here="Mends">
+  <main id="main" class="plain">
+    <h1>Mends</h1>
+    <p>When I get something wrong, or the facts move, I fix the post and say so here. The repair also shows in the post’s cloth, as a small checked darn in its bottom corner.</p>
+    {list.length === 0 ? <p>Nothing mended yet. If you spot a mistake, <a href="https://github.com/priyanshu-mishra/loose-threads/issues/new">tell me on GitHub</a>.</p>
+      : <ul>{list.map((m) => <li><time class="meta" datetime={iso(m.date)}>{day(m.date)}</time><br /><a href={url(`${m.p.slug}/`)}>{m.p.title}</a><br />{m.note}</li>)}</ul>}
+  </main>
+</Base>

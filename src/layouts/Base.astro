@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '../style.css';
+import { abs, url } from '../lib/posts.ts';
+interface Props { title: string; description: string; path?: string; image?: string; type?: string; ld?: object; here?: string }
+const { title, description, path = '', image = 'og/cloth.png', type = 'website', ld, here = '' } = Astro.props;
+const nav = [['', 'Posts'], ['sources/', 'Sources'], ['mends/', 'Mends'], ['about/', 'About']] as const;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path)} />
+    <link rel="icon" type="image/svg+xml" href={url('icon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="Loose threads" href={url('feed.xml')} />
+    <meta property="og:site_name" content="Loose threads" /><meta property="og:type" content={type} />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} /><meta property="og:image" content={abs(image)} />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#E9EBF4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#12142A" media="(prefers-color-scheme: dark)" />
+    {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="bar">
+      <a class="mark" href={url()}>Loose threads</a>
+      <nav aria-label="Site">{nav.map(([p, t]) => <a href={url(p)} aria-current={here === t ? 'page' : undefined}>{t}</a>)}</nav>
+    </header>
+    <slot />
+    <footer class="foot">
+      <p>Written by Priyanshu Mishra in Frankfurt.</p>
+      <p><a href={url('feed.xml')}>RSS</a> <a href="https://github.com/priyanshu-mishra">GitHub</a> <a href="https://github.com/priyanshu-mishra/loose-threads">How this site is built</a></p>
+    </footer>
+  </body>
+</html>

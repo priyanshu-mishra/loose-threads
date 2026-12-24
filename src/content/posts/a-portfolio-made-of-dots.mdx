@@ -1,0 +1,70 @@
+---
+title: A portfolio made of dots
+date: 2026-12-24
+summary: Eleven days and one thread. How my portfolio came to be, what broke on the way, and which parts a machine built.
+topics: [building]
+draft: false
+---
+
+The first version went into the repository on 13 December 2026, just before midnight. It already had the idea that everything since has grown from: one cloud of dots that stays on the page and changes shape as you scroll.
+
+I did not want a page of cards. A list of projects with a logo and three bullet points tells you what somebody wants you to think. I wanted a visitor to be able to pull on something and see it move, and I wanted what moved to be true.
+
+This is the story of how it went, taken from the build log and the commit history.
+
+## Drawing the data
+
+The rule that shaped everything came on the second try. The early scenes were decoration. They looked good and meant nothing, and a dot could have been anywhere.
+
+So I started again from files that already existed. My risk study, Aegis, had made 31,338 forecasts of loss over 1,741 trading days. Apex Arena had a recording of a simulated market crash, price by price. If the dots were going to form something, it could be that.
+
+Now the vessel in the risk project has a wall as wide as the loss that the model allowed for, and thorns on the days when the loss broke through. The stadium in Apex Arena is the order book, with buyers on one side and sellers on the other, and the crash runs up the stands. Where a project had no data that I could publish, the scene is drawn, and the site says that it is made up.
+
+## What I threw away
+
+More than I kept, I think. Among the things that went:
+
+- **The city photographs.** The globe used to open into pictures of the places on my path. I had found them on the internet. They were not mine, so they went, and out of the history of the repository too. The cities are now small models built from OpenStreetMap footprints and heights. Where the map has no heights there is only a beacon, because I did not want to invent a building.
+- **An opening with an explosion.** Stars collapsed and burst into my name. It was loud. The one that replaced it is a flight: you pass real points in space, reach a spiral, and its dots link into a network that turns out to be a map of the site.
+- **A room about jiu-jitsu**, with 17 positions and 61 moves. It worked, and it still went.
+- **Clever words.** At one point the text sounded like an art catalogue. I had every line rewritten so that it sounds like a student who likes this stuff.
+
+## Bugs that taught me something
+
+**The stars that did not move.** In the first opening you were meant to fly past stars, and they stayed put. The code multiplied each star’s position by its own depth, which cancelled the perspective exactly. Every line looked reasonable. The picture was the only thing that gave it away.
+
+**The slow poster.** One page took 16.8 seconds to show its main text on a slowed-down phone. Every side quest was loading the fonts of all sixteen. Loading only its own brought it to 3.2 seconds. Nothing about the page looked wrong on my laptop, and that was the problem.
+
+**The opening that would not end.** The first visit took about 7.6 seconds to settle, which is a lot to ask of somebody who only wanted to look. It is about 5.3 now, and any click or key skips it.
+
+**The empty stage.** On the day I am writing this, I noticed that three projects showed almost nothing beside their text. The other five had solid models to look at. Those three relied on dots alone, and in the simpler engine that the site uses on slower machines, that left nearly nothing. It had passed every check, because the checks asked whether something was drawn and not whether you could tell what it was.
+
+## Who built it
+
+Claude, an AI model made by Anthropic, wrote almost all of the code. I gave direction, chose, rejected, and asked for more. I think it is worth being exact about this, because “I built it” and “AI built it” both leave out half.
+
+What a machine did well: a new scene in minutes, the same careful check on forty pages, and no complaint about being told to start again. What it did badly: knowing when to stop. Left alone it adds. Several of the best changes were removals that I asked for.
+
+It also states things with great confidence. During a review I found lines on the site that were simply untrue. One side quest claimed that its rules were written by hand, when Claude had written them. A count of dots was almost twice the real figure. They were small, and each was the kind of thing that makes a reader stop believing the rest. Now there is a rule in the repository that every number needs a source, and a script that checks some of them on every build.
+
+No AI model runs while you visit. What you see is ordinary code.
+
+## Then I got carried away
+
+The portfolio was meant to have a section for things that I do for fun. It now has sixteen of them: a fighting game about reading your opponent, a drum machine that draws its own timing errors, a darkroom, a library that contains every possible page, a thing that turns your humming into an orchestra. Each has its own repository and its own site.
+
+Many of them start from a question. Does a tiny delay make music groove? What happens to an agent that is rewarded for the wrong thing? You can read about that kind of question, and [I have](/loose-threads/when-the-reward-is-not-the-goal). It is different when the slider is under your own finger.
+
+## The thread
+
+The Work section had to connect eight projects that had little in common on paper: bank risk, a market, ships, data centres, a payments app, credit, receipts and a student project from 2020 about false news. The answer on the page is a literal thread, with one strand for each project, running through all of them in order of date.
+
+Looking at them in a row, I notice another one. Most of what I have made asks the same thing. A number, a headline or a machine tells you something with confidence. How would you know if it was wrong?
+
+That is why this blog is made of cloth. Each post is woven from its own words, with a bright stitch wherever I lean on somebody else’s work. A post with no sources, like this one, comes out plain. You can see from across the room how much of it you have to take on trust.
+
+## What is not finished
+
+It has been tested on one laptop and in one browser. I have not tried it on a real phone, in Safari, or with a screen reader, and I will only believe that it works there when I have. Some of the instruments have never been judged by ear. The log keeps the full list, and it is longer than I would like.
+
+If you find something broken, [tell me](https://github.com/priyanshu-mishra/loose-threads/issues/new). I will mend it where people can see.

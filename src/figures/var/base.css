@@ -1,0 +1,26 @@
+/* Shared look of the chart widgets. From the portfolio's globals.css. */
+.toggle, .threads { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 30px 0 0; padding: 0; }
+.tab, .thread { position: relative; font: 400 14px/1.4 var(--sans); color: var(--dim); background: none; border: 0; padding: 10px 0 0; cursor: pointer; transition: color .4s; }
+.tab::before, .thread::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--line); }
+.tab::after, .thread::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.tab[aria-selected="true"], .thread[aria-pressed="true"] { color: var(--fg); }
+.tab[aria-selected="true"]::after, .thread[aria-pressed="true"]::after { transform: scaleX(1); }
+.tab:hover, .thread:hover { color: var(--fg); }
+.fig { margin: 2.2em 0; padding: 0; position: relative; }
+.fig figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; }
+.widget { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 0 12px; }
+.widget .seg { margin: 6px 0 14px; }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart .axis { stroke: var(--dim); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart .covenant { stroke: var(--acc2); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.chart .ret { stroke: var(--fg); stroke-opacity: .45; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart .limit { fill: none; stroke: var(--acc); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.chart .breach { fill: var(--acc2); }
+.chart .dot { fill: var(--acc); }
+.chart .tick { font: 400 12px var(--sans); fill: var(--dim); }
+.readout { margin: 10px 0 0; } .readout b { color: var(--fg); font-weight: 500; }
+@container tufte (max-width: 520px) { .chart .tick { font-size: 17px; } }
+.mono { font: 400 14px/1.5 var(--sans); color: var(--dim); font-variant-numeric: tabular-nums; }
+.thread { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .thread::after, .thread { transition: none; } }

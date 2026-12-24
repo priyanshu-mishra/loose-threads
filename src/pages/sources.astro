@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { allPosts, facts, url } from '../lib/posts.ts';
+const by = new Map<string, { s: ReturnType<typeof facts>['sources'][number]; in: { slug: string; title: string }[] }>();
+for (const p of (await allPosts()).map(facts)) for (const s of p.sources) { const k = by.get(s.url) ?? { s, in: [] }; k.in.push(p); by.set(s.url, k); }
+const list = [...by.values()].sort((a, b) => b.s.year - a.s.year || a.s.title.localeCompare(b.s.title)), years = [...new Set(list.map((l) => l.s.year))];
+---
+<Base title="Sources | Loose threads" description="Every paper, report and page cited on this site, and the posts that cite it." path="sources/" here="Sources">
+  <main id="main" class="plain">
+    <h1>Sources</h1>
+    <p>Everything I cite here, newest first: {list.length} papers, reports and pages, with the posts that lean on each one.</p>
+    {years.map((y) => <section><h2>{y}</h2><ul>{list.filter((l) => l.s.year === y).map((l) => <li><a href={l.s.url}>{l.s.title}</a>, {l.s.author}<p class="meta">Cited in {l.in.map((p, i) => <Fragment>{i > 0 && ', '}<a href={url(`${p.slug}/`)}>{p.title}</a></Fragment>)}</p></li>)}</ul></section>)}
+  </main>
+</Base>

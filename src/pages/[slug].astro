@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { figures } from '../components/figures.ts';
+import { TOPICS } from '../lib/topics.ts';
+import { abs, allPosts, day, facts, iso, label, url } from '../lib/posts.ts';
+export async function getStaticPaths() { return (await allPosts()).map((p) => ({ params: { slug: p.id }, props: { entry: p } })); }
+const { entry } = Astro.props, p = facts(entry), { Content } = await render(entry), T = TOPICS[p.topic];
+const others = (await allPosts()).map(facts).filter((o) => o.slug !== p.slug).map((o) => ({ o, k: o.topics.filter((t) => p.topics.includes(t)).length })).sort((a, b) => b.k - a.k).slice(0, 3);
+const uses = (id: string) => (entry.body ?? '').split(`[@${id}]`).length - 1;
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: iso(p.date), dateModified: iso(p.mends.at(-1)?.date ?? p.date), wordCount: p.words, inLanguage: 'en-GB', url: abs(`${p.slug}/`), image: abs(`og/${p.slug}.png`), author: { '@type': 'Person', name: 'Priyanshu Mishra', url: 'https://github.com/priyanshu-mishra' }, citation: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, author: s.author, url: s.url })) };
+const set = { 'data-cloth': p.cloth, 'data-dye': T.dye, 'data-stitch': T.stitch };
+---
+<Base title={`${p.title} | Loose threads`} description={p.summary} path={`${p.slug}/`} image={`og/${p.slug}.png`} type="article" ld={ld}>
+  <main id="main" class="post" style={`--dye:${T.dye}`}>
+    <header class="top">
+      <h1>{p.title}</h1>
+      <p class="stand">{p.summary}</p>
+      <p class="meta"><b>{p.topics.map(label).join(', ')}</b>. <time datetime={iso(p.date)}>{day(p.date)}</time>, {p.minutes} minute read{p.sources.length > 0 && <Fragment>, <a href="#sources">{p.sources.length} sources</a></Fragment>}{p.mends.length > 0 && <Fragment>, <a href="#mends">changed {day(p.mends.at(-1)!.date)}</a></Fragment>}{p.draft && ', draft'}</p>
+    </header>
+    <aside class="loom" aria-hidden="true"><div><canvas {...set}></canvas><p></p></div></aside>
+    <article class="flow"><Content components={figures} /></article>
+    <div class="end">
+      {p.sources.length > 0 && <section><h2 id="sources">Sources</h2><ol>{p.sources.map((s) => <li id={`src-${s.id}`}>{s.author} ({s.year}). <a href={s.url}>{s.title}</a>.{Array.from({ length: uses(s.id) }, (_, i) => <a class="back" href={`#cite-${s.id}-${i + 1}`} aria-label={`Back to where source ${s.id} is cited, ${i + 1}`}>↑</a>)}</li>)}</ol></section>}
+      {p.mends.length > 0 && <section><h2 id="mends">Mends</h2><ol class="mendlist">{p.mends.map((m) => <li><time datetime={iso(m.date)}>{day(m.date)}</time>{m.note}</li>)}</ol></section>}
+      <section class="onward"><h2>Pull another thread</h2>{others.map(({ o }) => <a href={url(`${o.slug}/`)}><canvas aria-hidden="true" class="mini" data-cloth={o.cloth} data-dye={TOPICS[o.topic].dye} data-stitch={TOPICS[o.topic].stitch}></canvas>{o.title}</a>)}</section>
+    </div>
+  </main>
+</Base>
+<script>
+  import { reading } from '../scripts/reading.ts';
+  import { dyeOf, swatch } from '../scripts/swatches.ts';
+  reading(document.querySelector('.loom canvas')!, document.querySelector('.loom p')!);
+  document.querySelectorAll<HTMLCanvasElement>('canvas.mini').forEach((c) => { c.width = 258; c.height = 172; swatch(c.getContext('2d')!, c.dataset.cloth!, dyeOf(c), 0, 0, 258, 172); });
+</script>

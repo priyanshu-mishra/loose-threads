@@ -1,0 +1,1 @@
+{ "extends": "astro/tsconfigs/strict", "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react", "allowJs": true, "allowImportingTsExtensions": true, "noUncheckedIndexedAccess": false }, "exclude": ["dist", "public"] }

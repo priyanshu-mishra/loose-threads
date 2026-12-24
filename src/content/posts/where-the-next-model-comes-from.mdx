@@ -1,0 +1,81 @@
+---
+title: Where the next model comes from
+date: 2026-12-24
+summary: Language models improved for years by getting bigger. There are now at least four other ways to improve them, and each has a limit you can already see.
+topics: [ai]
+draft: false
+sources:
+  - { id: kaplan, author: Jared Kaplan and others, year: 2020, title: Scaling laws for neural language models, url: 'https://arxiv.org/abs/2001.08361' }
+  - { id: chinchilla, author: Jordan Hoffmann and others, year: 2022, title: Training compute-optimal large language models, url: 'https://arxiv.org/abs/2203.15556' }
+  - { id: data, author: Pablo Villalobos and others, year: 2024, title: 'Will we run out of data? Limits of LLM scaling based on human-generated data', url: 'https://arxiv.org/abs/2211.04325' }
+  - { id: epoch2030, author: 'Jaime Sevilla and others, Epoch AI', year: 2024, title: Can AI scaling continue through 2030?, url: 'https://epoch.ai/blog/can-ai-scaling-continue-through-2030' }
+  - { id: algo, author: 'Anson Ho and others, Epoch AI', year: 2024, title: Algorithmic progress in language models, url: 'https://epoch.ai/blog/algorithmic-progress-in-language-models' }
+  - { id: collapse, author: Ilia Shumailov and others, year: 2023, title: 'The curse of recursion: training on generated data makes models forget', url: 'https://arxiv.org/abs/2305.17493' }
+  - { id: accumulate, author: Matthias Gerstgrasser and others, year: 2024, title: Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data, url: 'https://arxiv.org/abs/2404.01413' }
+  - { id: snell, author: Charlie Snell and others, year: 2024, title: Scaling LLM test-time compute optimally can be more effective than scaling model parameters, url: 'https://arxiv.org/abs/2408.03314' }
+  - { id: r1, author: DeepSeek-AI, year: 2025, title: 'DeepSeek-R1: incentivizing reasoning capability in LLMs via reinforcement learning', url: 'https://arxiv.org/abs/2501.12948' }
+  - { id: s1, author: Niklas Muennighoff and others, year: 2025, title: 's1: simple test-time scaling', url: 'https://arxiv.org/abs/2501.19393' }
+  - { id: yue, author: Yang Yue and others, year: 2025, title: Does reinforcement learning really incentivize reasoning capacity in LLMs beyond the base model?, url: 'https://arxiv.org/abs/2504.13837' }
+  - { id: small, author: Peter Belcak and others, year: 2025, title: Small language models are the future of agentic AI, url: 'https://arxiv.org/abs/2506.02153' }
+  - { id: prices, author: 'Ben Cottier and others, Epoch AI', year: 2025, title: LLM inference prices have fallen rapidly but unequally across tasks, url: 'https://epoch.ai/data-insights/llm-inference-price-trends' }
+  - { id: halluc, author: Adam Tauman Kalai and others, year: 2025, title: Why language models hallucinate, url: 'https://arxiv.org/abs/2509.04664' }
+  - { id: mirage, author: 'Rylan Schaeffer, Brando Miranda and Sanmi Koyejo', year: 2023, title: Are emergent abilities of large language models a mirage?, url: 'https://arxiv.org/abs/2304.15004' }
+---
+
+For a while the recipe for a better language model fitted in one sentence: make it bigger and feed it more text. In 2020 researchers at OpenAI found that a model’s error falls along a smooth curve as you add size, data and computing power, over a very wide range.[@kaplan] You could plot the curve, extend it, and spend money with some idea of what you would get.
+
+People now argue about whether that is over. I think the question is slightly wrong. The recipe did not stop working. It got company.
+
+## Bigger, and its bill
+
+The first correction came quickly. In 2022 a team at DeepMind showed that models had been built too large for the text they were given. Its Chinchilla had 70 billion parameters and four times the data of the older Gopher, which had 280 billion. It cost the same computing power to train, and it did better.[@chinchilla] Size and data should grow together.
+
+That moves the pressure to data, and good text is finite. Pablo Villalobos and co-authors estimate that training sets will reach the size of all the public text people have written some time between 2026 and 2032.[@data] We are now inside that window.
+
+Power and chips have limits too. Epoch AI worked through them in 2024 and concluded that training runs of about 2 × 10²⁹ operations were probably possible by 2030, which is roughly 10,000 times what it estimates for GPT-4. Electricity runs short first.[@epoch2030] They were asking whether it can be done, and left open whether anyone will pay.
+
+## Feeding models their own writing
+
+If human text runs out, could models write more? Two papers are usually set against each other here, and they fit together better than people say.
+
+Ilia Shumailov and co-authors trained models on the output of earlier models, over and over. Rare things vanished first, and then everything drifted towards the same few patterns.[@collapse] Matthias Gerstgrasser and co-authors repeated the idea with one change. They kept the original data and added the generated text to it, instead of replacing it. The collapse went away in their language models.[@accumulate]
+
+So the danger lies in throwing away the source. It is also why I expect records of where a text came from to become valuable. Once you cannot tell the original from the copy, you can no longer follow the second recipe.
+
+## Better methods, quietly
+
+Size gets the headlines. Meanwhile the same result keeps getting cheaper. Across 231 models, Epoch AI estimates that the computing power needed to reach a given level halves about every eight months, though the plausible range runs from 5 to 14.[@algo]
+
+You can see it in prices. The cost of getting GPT-4’s level on a set of hard science questions fell 40 times in a year. For other tasks the fall ranged from 9 to 900 times a year.[@prices] Epoch warns that the fastest drops are recent and may not last. Even the slowest figure would be extraordinary in any other industry.
+
+## Letting it think
+
+The largest change since 2024 is that models now spend effort when you ask, and not only when they are trained.
+
+Charlie Snell and co-authors showed that a small model that is allowed to work longer can beat one 14 times its size at the same total cost. There is a condition: it must already have some chance of solving the problem. On the hardest questions extra time did very little, and a better trained model was the only thing that helped.[@snell]
+
+DeepSeek then showed how to train the habit. Rewarded only for correct answers in a set format, its model went from 15.6% to 77.9% on a competition mathematics exam, and learned along the way to stop and check itself.[@r1] Another group got a surprising amount of the effect with 1,000 examples, 26 minutes of training on 16 chips, and a trick: when the model tries to stop, add the word “Wait”.[@s1]
+
+Does that training teach something new, or bring out what was there? Yang Yue and co-authors tested it in a neat way. Given one attempt, the trained models won. Given hundreds, the untrained ones caught up and passed them.[@yue] The ability was in there. Training made it come out on the first try. That covers the methods and models they could test, and the largest companies do not publish theirs.
+
+^[This is also a warning about scores. A sudden jump in ability can come from the way it is scored. When Rylan Schaeffer and co-authors swapped all-or-nothing marking for a scale with partial credit, many famous jumps turned into slopes.[@mirage]]
+
+## Smaller, on purpose
+
+A group at NVIDIA and Georgia Tech argues that most of what agents do is narrow and repetitive, and does not need a giant. Running a model with 7 billion parameters is, by the figures they cite, 10 to 30 times cheaper than running one with 70 to 175 billion.[@small] It is an opinion paper from a company that sells chips, so read it as an argument.
+
+I have a small result of my own that points the same way and also shows the catch. In [Better with Less](https://priyanshu-mishra.github.io/better-with-less-demo/) I rebuilt a paper about reading messy card receipts. My best small model, with 1.5 million parameters, got 84% of the hardest ones right. A model with 494 million parameters got 51% as it came, and 86% once it had been trained for the job. Small and trained beat large and untrained. Large and trained came out level or slightly ahead: with 300 test receipts, a gap of two points is within chance. It used about 300 times the parameters to get there. The catch is that mine can do this one job and nothing else.
+
+## The problem that size does not fix
+
+Models still state false things calmly. Adam Kalai and co-authors give an explanation that has little to do with size. Most tests give a point for a right answer and nothing for “I don’t know”, so a model that guesses scores better than one that is honest.[@halluc] We mark them like a multiple choice exam with no penalty, and they behave like students who have noticed.
+
+Their fix is to change the scoring of the tests that everybody already uses. It is cheap, and it needs no new chips. It only needs people to accept lower scores for a while, and that may be the hardest part.
+
+## What I expect
+
+**Progress will be harder to see and will not stop.** With four or five sources of improvement running at once, one can stall without the whole thing stalling. I would be wrong if data, computing power and training methods all hit their limits in the same year or two.
+
+**Most work will go to small models, with a large one on call.** The price gap is too big to ignore. I would be wrong if large models became so cheap that choosing was not worth the trouble, and the price figures above say that is possible.
+
+**The most useful advance may be a model that knows what it does not know.** I would rather have a system that answers 80% of my questions and declines the rest than one that answers all of them and is right about 85%. For anything with money or health in it, I suspect most people would choose the same if somebody showed them both numbers.

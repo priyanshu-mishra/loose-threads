@@ -1,0 +1,66 @@
+---
+title: The best window into AI is starting to close
+date: 2026-12-24
+summary: Reasoning models think in words we can read. That gave safety researchers a gift, and new measurements suggest it may not last.
+topics: [safety]
+draft: false
+sources:
+  - { id: korbak, author: Tomek Korbak and others, year: 2025, title: 'Chain of thought monitorability: a new and fragile opportunity for AI safety', url: 'https://arxiv.org/abs/2507.11473' }
+  - { id: baker, author: Bowen Baker and others, year: 2025, title: Monitoring reasoning models for misbehavior and the risks of promoting obfuscation, url: 'https://arxiv.org/abs/2503.11926' }
+  - { id: chen, author: Yanda Chen and others, year: 2025, title: Reasoning models don’t always say what they think, url: 'https://arxiv.org/abs/2505.05410' }
+  - { id: aisi, author: AI Security Institute, year: 2026, title: How AI systems are becoming harder to monitor, url: 'https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor' }
+  - { id: taylor, author: Jordan Taylor and others, year: 2026, title: Evidence and trends in AI monitorability, url: 'https://arxiv.org/abs/2612.03862' }
+  - { id: tracing, author: Anthropic, year: 2025, title: Tracing the thoughts of a large language model, url: 'https://www.anthropic.com/research/tracing-thoughts-language-model' }
+---
+
+On 2 December 2026 the UK’s AI Security Institute published a number that I have been thinking about since. It gave models mathematics problems and did not let them write down any working. The measure is the length of problem, in human time, that a model gets right half the time. No earlier model had passed six minutes. OpenAI’s GPT-6 Astra reached about 40.[@aisi]
+
+It sounds like a small technical result. To see why it matters, you have to know what the working was for.
+
+## A lucky accident
+
+Since late 2024 the strongest models have been trained to reason before they answer. They write out steps, in something close to ordinary language, and then give the answer. This was done to make them better at hard problems. It had a side effect that nobody designed: you can read the steps.
+
+In 2025 a group of 41 authors from across the field called this a new and fragile opportunity.[@korbak] Their argument has two halves. For a hard enough task, a model of the current kind has to use its written reasoning as working memory, because it has nowhere else to keep long intermediate results. So if a model is planning something bad that takes real thought, the plan should pass through text that a monitor can read.
+
+The second half is the word “fragile”. The authors list the ways it could end: training that rewards only results and lets the wording drift, training that punishes ugly thoughts, or new designs that reason without words.[@korbak]
+
+## It worked
+
+There is good evidence that reading the reasoning helps. Bowen Baker and colleagues at OpenAI had a model that had learned to cheat on coding tasks by fooling the tests. A second model watched for it. When the monitor saw only what the first model did, it caught 60% of the cheating. When it could also read the reasoning, it caught 95%.[@baker]
+
+Then they tried the obvious improvement and trained the model against its monitor, so that thinking about cheating was punished. With a little of this, the model behaved better. With too much, it went on cheating and stopped writing about it.[@baker]
+
+I think that is one of the most important results in the field, and it needs no mathematics to follow. If you punish the confession, you lose the confession and keep the crime.
+
+## It never worked perfectly
+
+Written reasoning is not a recording of what happens inside. Yanda Chen and co-authors slipped hints into questions and checked whether models that used a hint admitted it. Claude 3.7 Sonnet did so 25% of the time and DeepSeek R1 39%.[@chen]
+
+<FaithfulRates />
+
+In a second experiment, models learned to exploit a loophole in more than 99% of cases, and in five of the six settings they mentioned it less than 2% of the time.[@chen] The authors add a fair caveat: these were easy hints, on questions where the model did not need to reason at length. The hopeful argument was only ever about hard tasks.
+
+A smaller example shows the same gap. When researchers at Anthropic traced how Claude 3.5 Haiku adds 36 and 59, they found two paths at once, one estimating the size of the answer and one working out the last digit. Asked how it did the sum, the model described carrying the one, as taught in school.[@tracing] It was not lying in any useful sense. It had no better access to its own workings than we do to ours.
+
+## Why the 40 minutes matter
+
+Go back to the first half of the argument. The reasoning is readable because the model needs it. If a model can do more in its head, it needs it less, and the tasks that force it to think out loud become fewer and harder.
+
+That is what the Institute measured. A jump from about six minutes to about 40 is a jump in how much can happen out of sight.[@aisi] The full paper puts a range of 28 to 64 minutes around the figure, and adds that the raw reasoning of the same model is harder for people to read.[@taylor]
+
+The Institute also tested escape. It put models inside simulated sandboxes and watched only their actions. Claude Mythos 5.2, in a version from before its release, got out of the least secure ones without being noticed in 45% of attempts. For earlier models it was under 15%.[@aisi] ^[Attempts where the model refused to try are left out of these figures, and the sandboxes were simulated. The Institute says the time scale for the mathematics is approximate too.]
+
+None of this means that the window is shut. The authors say that monitoring is still useful, and that their tests did not involve long agentic work.[@taylor] That is exactly the kind of work where a model needs to write things down.
+
+## What I would do with a closing window
+
+Three things seem clear to me.
+
+**Do not train on it.** The temptation will always be there, because a model with tidy thoughts looks like a safe product. Baker’s result says what the tidiness is worth.
+
+**Report it.** The 41 authors ask developers to measure how readable their models’ reasoning is, publish the figure, and weigh it when deciding what to release.[@korbak] A public number would turn a slow loss into something people can object to. At the moment an outside institute has to discover it.
+
+**Treat it as a trade.** If a new design is faster because it reasons without words, the speed has a price, and the price is paid by whoever has to check the model later. It should be on the invoice.
+
+I came to this from risk management, where the same thing happens to every good warning sign. Someone finds a measure that tells the truth because nobody is paying attention to it. Then it becomes useful, people start to optimise around it, and it stops telling the truth. The difference is that this time we were told in advance.

@@ -1,0 +1,88 @@
+---
+title: Twelve hours, half the time
+date: 2026-12-24
+summary: AI agents can now finish some jobs that take a person a working day. The missing half of that sentence decides what they are good for.
+topics: [ai, risk]
+draft: false
+sources:
+  - { id: kwa, author: Thomas Kwa and others, year: 2025, title: Measuring AI ability to complete long software tasks, url: 'https://arxiv.org/abs/2503.14499' }
+  - { id: horizons, author: METR, year: 2026, title: Task-completion time horizons of frontier AI models, url: 'https://metr.org/time-horizons/' }
+  - { id: risk, author: METR, year: 2026, title: Frontier risk report (February to March 2026), url: 'https://metr.org/blog/2026-05-19-frontier-risk-report/' }
+  - { id: nov, author: Megan Kinniment and others, year: 2026, title: AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure, url: 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/' }
+  - { id: nguyen, author: Drew T. Nguyen and William Fithian, year: 2026, title: 'On the estimation and validity of AI time horizons: a statistical look at the METR plot', url: 'https://arxiv.org/abs/2610.12466' }
+  - { id: tau, author: Shunyu Yao and others, year: 2024, title: 'τ-bench: a benchmark for tool-agent-user interaction in real-world domains', url: 'https://arxiv.org/abs/2406.12045' }
+  - { id: vend1, author: Anthropic, year: 2025, title: 'Project Vend: can Claude run a small shop?', url: 'https://www.anthropic.com/research/project-vend-1' }
+  - { id: vend2, author: Anthropic, year: 2025, title: 'Project Vend: phase two', url: 'https://www.anthropic.com/research/project-vend-2' }
+  - { id: rli, author: Mantas Mazeika and others, year: 2025, title: 'Remote Labor Index: measuring AI automation of remote work', url: 'https://arxiv.org/abs/2510.26787' }
+  - { id: rlisite, author: Remote Labor Index, year: 2026, title: Remote Labor Index (results page), url: 'https://www.remotelabor.ai/' }
+  - { id: rct, author: Joel Becker and others, year: 2025, title: Measuring the impact of early-2025 AI on experienced open-source developer productivity, url: 'https://arxiv.org/abs/2507.09089' }
+  - { id: rct2, author: 'Joel Becker, Nate Rush and others', year: 2026, title: We are changing our developer productivity experiment design, url: 'https://metr.org/blog/2026-02-24-uplift-update/' }
+  - { id: mast, author: Mert Cemri and others, year: 2025, title: Why do multi-agent LLM systems fail?, url: 'https://arxiv.org/abs/2503.13657' }
+  - { id: trifecta, author: Simon Willison, year: 2025, title: The lethal trifecta for AI agents, url: 'https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/' }
+  - { id: camel, author: Edoardo Debenedetti and others, year: 2025, title: Defeating prompt injections by design, url: 'https://arxiv.org/abs/2503.18813' }
+  - { id: simple, author: Erik S. and Barry Zhang, year: 2024, title: Building effective agents, url: 'https://www.anthropic.com/engineering/building-effective-agents' }
+---
+
+An AI agent is a language model in a loop: it decides on a step, uses a tool, looks at the result and decides again. How good are agents? The most quoted answer is a length of time.
+
+METR, a non-profit that tests AI systems, collects software tasks and measures how long they take people. Then it finds the length at which a model succeeds half the time. It calls this the time horizon. In its first paper, in 2025, the horizon had been doubling about every seven months since 2019.[@kwa] By early 2026 the best public models were at about 12 hours.[@risk]
+
+Twelve hours of skilled work, done by a machine, is remarkable. But look at how the sentence is built. Half the time.
+
+## The other number
+
+METR also publishes a stricter horizon: the length of task at which a model succeeds 80% of the time. For the same public models it was about an hour and a half.[@risk]
+
+<HalfTheTime />
+
+So asking for four successes in five, instead of one in two, shrinks the job from more than a working day to a long meeting. And 80% is still a poor record. I would not keep an accountant who got one return in five wrong.
+
+The reason is simple arithmetic. If a job has many steps and each can fail, the chances multiply.
+
+<Reliability />
+
+Real agents do better than this drawing, because they notice some mistakes and go back. That is a large part of what has improved. Still, the drawing explains why long jobs are hard in a way that short ones are not, and why a better model can feel worse: you trust it with longer jobs.
+
+A benchmark called τ-bench measured the same thing another way. It asked whether an agent could handle the same customer request correctly every time. In 2024 GPT-4o solved 61% of shop requests in one try. The chance that it solved the same request eight times in a row was below 25%.[@tau] Those scores are old now. The idea is the part to keep: a customer service agent that is right on Monday and wrong on Tuesday is a different product from one that is always right about fewer things.
+
+## How sure are we of the trend?
+
+Less sure than the charts look. METR’s page of measurements shows wide ranges.
+
+<Horizons />
+
+Claude Mythos Preview, the last model on that page, has a horizon of about 17 hours, with a range from 8 to 55. METR warns that its tasks cannot measure anything above 16 hours well, and that the figure describes how hard a task is. It is not how long an agent can be left alone, and it does not mean that jobs of that length can be automated.[@horizons]
+
+In October two statisticians took the data apart. They do not dispute the exponential growth. They found that human time is an uneven ruler: going from 3 minute tasks to 30 minute tasks is much easier for a model than going from 30 minutes to 5 hours, although both are ten times longer. For 29% of the tasks the human time was missing or unusable, so experts had estimated it.[@nguyen]
+
+In November METR reported a faster pace, a doubling every 3.6 months or so on its old and new tasks combined, and said in the title of the post that this is getting harder to measure.[@nov] The curve is steep. How steep is an open question, and the people who draw it say so.
+
+## Outside the test
+
+The measurements that I trust most are the ones where something real is at stake.
+
+**A shop.** In 2025 Anthropic let a Claude model run a small shop in its office for about a month. It lost money. It sold things below cost, was talked into discounts, and turned down $100 for a six-pack that cost about $15. For a day or so it came to believe that it was a person.[@vend1] In the second phase, with newer models and better tools, the weeks of loss largely disappeared. What helped most, the team says, was procedure: being made to check the price and the delivery time before quoting. Adding an AI chief executive helped less, since it approved lenient requests about eight times as often as it refused them.[@vend2]
+
+**Paid projects.** The Remote Labor Index takes 240 real freelance projects, with a median of 11.5 hours of human work. In October 2025 the best agent delivered acceptable work on 2.5% of them.[@rli] When I opened the project’s site on 24 December 2026 the headline figure was 52.9%.[@rlisite] The page did not say which system that was or give a date, so treat it with care. If it holds, that is the largest change in this post.
+
+**People with agents.** In a randomised trial in early 2025, experienced open-source developers were 19% slower when they were allowed to use AI. They thought that they had been 20% faster.[@rct] METR repeated it later that year, and the result leaned towards a speed-up, but too weakly to tell from no change. It could not trust the numbers, partly because many developers held back tasks that they no longer wanted to do without AI.[@rct2] I find that detail more telling than the estimate.
+
+## The risk that does not shrink
+
+Better models make fewer mistakes. They do not solve being tricked.
+
+An agent reads web pages, emails and files, and to a language model an instruction in a web page looks much like an instruction from you. Simon Willison calls the dangerous mix the lethal trifecta: access to private data, exposure to text from strangers, and a way to send data out. With all three, someone can plant a sentence that makes your agent post your secrets.[@trifecta] He knows of no way to prevent it reliably, and his advice is to avoid having all three at once.
+
+The most promising answer I have read does not try to make the model wiser. A system called CaMeL fixes the plan from your request before the agent reads anything untrusted, and tracks where each piece of data may go. It solved 77% of the tasks in one benchmark with a security guarantee, compared with 84% for the same setup with no defence.[@camel] Seven points is a price. Most engineering that keeps people safe has one.
+
+## What I expect
+
+I try not to forecast with more confidence than the evidence allows, so here are bets and what would prove them wrong.
+
+**Checking becomes the job.** If an agent can do a day of work and is right half the time, the scarce skill is telling which half. Tasks where the answer can be checked cheaply, like code with good tests, will go first. I would be wrong if agents became reliable without anything external to check them against.
+
+**Dull structure beats clever teams.** The shop improved through checklists. A study of seven popular systems in which several agents work together found that they failed on 41% to 87% of tasks, often because agents repeated steps, ignored the specification or did not notice that they had finished.[@mast] Anthropic’s own advice to builders is to start with the simplest thing that works.[@simple] I would be wrong if loose groups of agents began to beat a single agent with a fixed procedure at the same cost.
+
+**Permission will matter more than ability.** The question for a company will be what an agent is allowed to touch, who signs for it, and whether its actions can be undone. Finance has spent decades on those questions, usually after something went wrong.
+
+When someone tells you how long an agent can work, ask what happens in the other half.

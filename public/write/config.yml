@@ -1,0 +1,63 @@
+# The writing room at /write/. Sign in with a GitHub token; saving makes a commit, and a commit publishes the site.
+backend: { name: github, repo: priyanshu-mishra/loose-threads, branch: main, auth_methods: [token] }
+site_url: https://priyanshu-mishra.github.io/loose-threads/
+app_title: Loose threads
+media_folder: public/media
+public_folder: /loose-threads/media
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    extension: mdx
+    format: yaml-frontmatter
+    slug: '{{title}}'
+    preview_path: '{{slug}}/'
+    create: true
+    editor: { preview: false }
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    view_filters: [{ label: Drafts, field: draft, pattern: true }]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD, hint: A future date holds the post back until that morning. }
+      - { name: summary, label: Summary, widget: text, hint: One sentence. Shown under the title and in search results. }
+      - { name: draft, label: Draft, widget: boolean, default: true, hint: Drafts are saved but never shown on the site. Turn this off to publish. }
+      - name: topics
+        label: Topics
+        widget: select
+        multiple: true
+        min: 1
+        hint: The first one gives the cloth its colour.
+        options:
+          - { label: AI safety, value: safety }
+          - { label: AI models and agents, value: ai }
+          - { label: Risk, value: risk }
+          - { label: Music, value: music }
+          - { label: Building things, value: building }
+      - name: body
+        label: Text
+        widget: markdown
+        modes: [raw, rich_text]
+        hint: 'Markdown. Cite a source with [@id]. Put a note in the margin with ^[your note]. Headings start with ##.'
+      - name: sources
+        label: Sources
+        label_singular: Source
+        widget: list
+        required: false
+        summary: '{{id}}: {{author}} ({{year}}), {{title}}'
+        fields:
+          - { name: id, label: Short id, widget: string, pattern: ['^[a-z0-9-]+$', 'Small letters, numbers and hyphens only'], hint: 'Used in the text as [@id]' }
+          - { name: author, label: Author, widget: string }
+          - { name: year, label: Year, widget: number, value_type: int }
+          - { name: title, label: Title, widget: string }
+          - { name: url, label: Link, widget: string, type: url }
+      - name: mends
+        label: Mends
+        label_singular: Mend
+        widget: list
+        required: false
+        hint: Add one whenever you change something of substance after publishing.
+        summary: '{{date}}: {{note}}'
+        fields:
+          - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+          - { name: note, label: What changed and why, widget: text }

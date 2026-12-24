@@ -1,0 +1,2 @@
+import { abs, allPosts, iso } from '../lib/posts.ts';
+export const GET = async () => { const posts = await allPosts(); return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'sources/', 'mends/', 'about/'].map((p) => `<url><loc>${abs(p)}</loc></url>`).join('')}${posts.map((p) => `<url><loc>${abs(`${p.id}/`)}</loc><lastmod>${iso(p.data.mends.at(-1)?.date ?? p.data.date)}</lastmod></url>`).join('')}</urlset>`, { headers: { 'Content-Type': 'application/xml' } }); };
